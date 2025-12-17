@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inventories",
+  "info": {
+    "singularName": "inventory",
+    "pluralName": "inventories",
+    "displayName": "inventory"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Product_Name": {
+      "type": "text"
+    },
+    "Product_description": {
+      "type": "text"
+    },
+    "Quantity": {
+      "type": "integer"
+    },
+    "unit": {
+      "type": "text"
+    },
+    "condition": {
+      "type": "enumeration",
+      "enum": [
+        "Good",
+        "Damaged",
+        "Repair"
+      ]
+    },
+    "Location": {
+      "type": "enumeration",
+      "enum": [
+        "Lab 1",
+        "Lab 2",
+        "Lab 3",
+        "Lab 4"
+      ]
+    },
+    "acquistion_date": {
+      "type": "datetime"
+    },
+    "acquisition_cost": {
+      "type": "decimal"
+    },
+    "Total_cost": {
+      "type": "decimal"
+    },
+    "Remarks": {
+      "type": "text"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "inventories"
+    }
+  }
+}
